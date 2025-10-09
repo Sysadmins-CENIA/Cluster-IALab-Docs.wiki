@@ -66,6 +66,7 @@ Su ruta local en el nodo ahsoka sería `/workspace1`
 **SLURM**
 
 ¿Qué es? y ¿para qué se usa?
+
 En palabras simples Slurm es un administrador de recursos, de codigo abierto y altamente escalable,es el quien te permitirá lanzar los trabajos dentro de los nodos de computo.
 
 Se usa para la gestion y planificación de trabajos. Cuenta con 3 funciones claves:
