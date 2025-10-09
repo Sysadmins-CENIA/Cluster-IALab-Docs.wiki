@@ -84,9 +84,9 @@ Comandos útiles
 - `sq`: Entrega información de la memoria asignada al trabajo, gpu o tipo de gpu, información detallada del uso de cpus - tareas, n tareas por cpu y cuantos cpu está utilizando.
 - `sfree`: Nos indica la disponibilidad de los nodos, ya sea CPUs RAM y las GPUS disponibles dentro de estos.
 - `stail`: se debe utilizar con ID del Job, muestra las ultimas lineas del archivo de salida .out o .err de un trabajo en ejecución o recien finalizado, sin tener que ingresar al nodo donde este se ejecuta o ejecutó.
-- `sshow + ID`: indica información para confirmar si los recursos se asignaron correctamente, si el job corre en el nodo correcto , tiempo restante antes que este finalize por el **TimeLimit**, muestra donde encontrar los registros de salida y error para monitorearlo.
+- `sshow + JOBID`: indica información para confirmar si los recursos se asignaron correctamente, si el job corre en el nodo correcto , tiempo restante antes que este finalize por el **TimeLimit**, muestra donde encontrar los registros de salida y error para monitorearlo.
 - `sshow + Nodo`: Muestra el estado actual y la capacidad de hardware de un nodo de cómputo específico, detallando los recursos totales (RAM, CPU, GPUs) y la cantidad que está asignada o libre.
-- `serror`: 
+- `serror + JOBID`: es el atajo para ver el archivo de error de su trabajo muestra las ultimas 1000 lineas del job
 
 Modo de uso
 
