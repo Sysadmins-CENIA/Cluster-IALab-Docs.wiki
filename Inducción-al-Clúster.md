@@ -16,7 +16,7 @@ Para saber cómo utilizarlos puedes seguir las instrucciones presentes en la sec
 
 Todos los usuarios cuentan con 3 formas de almacenar datos en el clúster:
 
-### **Home**
+### **Home** 
 
 Tiene como ruta absoluta `/home/<username>/` y también es accesible por `~/`. Es el directorio en el que te situas por defecto al conectarte al clúster.
 
@@ -54,26 +54,36 @@ Su ruta local en el nodo ahsoka sería `/workspace1`
 
 ## **Comandos útiles**
 
-- `df -h`: mostrar espacio disponible en los sistemas de archivos
-- `du <ruta>`: consultar peso de un directorio o archivo
-- `btop`: administrador de tareas con interfaz de terminal
-- `nvtop`:
-- `tmux`
-- `scp`
+- `df -h`: Muestra el espacio disponible en los sistemas de archivos `-h` indica que sea legible para humanos (MB GB).
+- `du <ruta>`: Consultar peso de un directorio o archivo si se aplica el `-s` mostrará el summary de este.
+- `btop`: Administrador de tareas con interfaz de terminal.
+- `nvtop`: Muestra el uso de la GPU, memoria, temperatura y los procesos que la están utilizando.
+- `tmux`: Facilita el trabajo multi terminal dentro del directorio base en el que aplicas el comando.
+- `scp`: permite realizar copias a traves de ssh a otra maquina.
+- `mv`: permite mover archivos dentro de los directorios deseados.
+- `cp`: permite copiar archivos dentro de los directorios deseados.
 
 **SLURM**
 
-Qué es y para qué se usa
+¿Qué es? y ¿para qué se usa?
+En palabras simples Slurm es un administrador de recursos, de codigo abierto y altamente escalable,es el quien te permitirá lanzar los trabajos dentro de los nodos de computo.
+
+Se usa para la gestion y planificación de trabajos. Cuenta con 3 funciones claves:
+
+ -1. Asignar Recursos a los trabajos de los usuarios por un periodo de tiempo.
+ -2. Proporcionar un ambiente para ejecutar trabajos (ejecutar, supervisar y finalizar tareas en los nodos).
+ -3. Gestiona una cola de trabajos pendientes para determinar cuando se ejecutará un trabajo.
 
 Comandos útiles
 
-- `squeue`
-- `sinfo`
-- `sq`
-- `sq2`
-- `sfree`
-- `stail`
-- `serror`
+- `squeue`: Se utiliza para obtener información sobre trabajos que actualmente se encuentran en la cola de Slurm
+- `sinfo`: Informa sobre el estado de las particiones (colas) y los nodos del cluster (disponibles, ocupados, caidos, etc).
+- `sq`: Entrega información de la memoria asignada al trabajo, gpu o tipo de gpu, información detallada del uso de cpus - tareas, n tareas por cpu y cuantos cpu está utilizando.
+- `sfree`: Nos indica la disponibilidad de los nodos, ya sea CPUs RAM y las GPUS disponibles dentro de estos.
+- `stail`: se debe utilizar con ID del Job, muestra las ultimas lineas del archivo de salida .out o .err de un trabajo en ejecución o recien finalizado, sin tener que ingresar al nodo donde este se ejecuta o ejecutó.
+- `sshow + ID`: indica información para confirmar si los recursos se asignaron correctamente, si el job corre en el nodo correcto , tiempo restante antes que este finalize por el **TimeLimit**, muestra donde encontrar los registros de salida y error para monitorearlo.
+- `sshow + Nodo`: Muestra el estado actual y la capacidad de hardware de un nodo de cómputo específico, detallando los recursos totales (RAM, CPU, GPUs) y la cantidad que está asignada o libre.
+- `serror`: 
 
 Modo de uso
 
