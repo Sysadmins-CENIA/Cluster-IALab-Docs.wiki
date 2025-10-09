@@ -72,7 +72,9 @@ En palabras simples Slurm es un administrador de recursos, de codigo abierto y a
 Se usa para la gestion y planificación de trabajos. Cuenta con 3 funciones claves:
 
  -1. Asignar Recursos a los trabajos de los usuarios por un periodo de tiempo.
+
  -2. Proporcionar un ambiente para ejecutar trabajos (ejecutar, supervisar y finalizar tareas en los nodos).
+
  -3. Gestiona una cola de trabajos pendientes para determinar cuando se ejecutará un trabajo.
 
 Comandos útiles
