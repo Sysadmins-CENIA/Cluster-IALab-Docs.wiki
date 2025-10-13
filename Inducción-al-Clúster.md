@@ -27,7 +27,7 @@ Este cluster proporciona múltiples opciones de almacenamiento con diferentes ca
 | `/home/<pi>/<username>/` | `$HOME` | Bajo | Código + Entornos | 50GB | 55GB |
 | `/scratch/<pi>/<username>/` | `$SCRATCH` | Bajo | Resultados temporales | 500GB | 510GB |
 | `/archive/<pi>/<username>/` | `$ARCHIVE` | Bajo | Almacenamiento a largo plazo | 200GB | 210GB |
-| `/workspace/<pi>/<username>/` | `$WORKSPACE` | Alto | Disco de alta velocidad para datos y resultados de jobs | 200GB | - |
+| `/workspace/<pi>/<username>/` | `$WORKSPACE` | Alto | Disco de alta velocidad para datos y resultados de jobs | 200GB | 210 |
 
 ## Referencia Rápida
 
