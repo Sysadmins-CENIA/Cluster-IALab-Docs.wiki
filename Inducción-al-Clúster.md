@@ -27,7 +27,7 @@ Este cluster proporciona múltiples opciones de almacenamiento con diferentes ca
 | `/home/<pi>/<username>/` | `$HOME` | Bajo | Código + Entornos | 50GB | 55GB |
 | `/scratch/<pi>/<username>/` | `$SCRATCH` | Bajo | Resultados temporales | 500GB | 510GB |
 | `/archive/<pi>/<username>/` | `$ARCHIVE` | Bajo | Almacenamiento a largo plazo | 200GB | 210GB |
-| `/workspace/<pi>/<username>/` | `$WORKSPACE` | Alto | Disco de alta velocidad para datos y resultados de jobs | - | - |
+| `/workspace/<pi>/<username>/` | `$WORKSPACE` | Alto | Disco de alta velocidad para datos y resultados de jobs | 200GB | - |
 
 ## Referencia Rápida
 
@@ -48,7 +48,7 @@ Este cluster proporciona múltiples opciones de almacenamiento con diferentes ca
 ### Directorio Workspace
 - **Propósito**: Almacenamiento de alto rendimiento para jobs activos
 - **Ideal para**: Datos de entrada/salida de jobs que requieren I/O rápido
-- **Nota**: Sin límites de cuota
+- **Nota**: Es Responsabilidad de cada usuario eliminar los datos y liberar el espacio utilizado
 
 ## Consejos de Uso
 
@@ -57,24 +57,34 @@ Este cluster proporciona múltiples opciones de almacenamiento con diferentes ca
 3. **Temporal**: Usar `$SCRATCH` para resultados intermedios
 4. **Largo plazo**: Usar `$ARCHIVE` para resultados finales
 
-## Verificar Uso
+## Verificar Uso Total de los directorios
 
-# Verificar uso actual
-quota-check
-# o
-df -h $HOME
+du -hsH $HOME //SOLO PARA HOME AÑADIR -H
+du -hs $WORKSPACE
+du -hs $SCRATCH
+du -hs $ARCHIVE
+du -hs /workspaces/<NODO-workspaces1>/<PI>/<USERNAME> **(SOLO EN KRAKEN)**
+
+## Verificar el Uso por Archivo.
+`ncdu ~`
+`ncdu ~/archive`
+`ncdu ~/scratch`
+`ncdu /workspaces/<NODO-workspaces1>/<PI>/<USERNAME>` **(SOLO EN KRAKEN)**
+`ncdu $WORKSPACE` Dentro de otro nodo 
 
 ### **Home** 
 
-Tiene como ruta absoluta `/home/<username>/` y también es accesible por `~/`. Es el directorio en el que te situas por defecto al conectarte al clúster.
+Tiene como ruta absoluta `/home/<PI>/<username>/` y también es accesible por `~/`. Es el directorio en el que te situas por defecto al conectarte al clúster.
 
-Es compartido entre todos los nodos del clúster. Es decir, todos los nodos (kraken y nodos de cómputo) verán los mismos archivos en la ruta de tu home.
+Es compartido entre todos los nodos del clúster. Es decir, todos los nodos (kraken y nodos de cómputo) verán los mismos archivos en la ruta de su home.
 
 Está destinado al almacenamiento de archivos pequeños como scripts y workspaces de VS Code, por ejemplo.
 
-El home de cada usuario tiene una cuota de 10GB. Si la sobrepasas no podrás escribir más datos a tu home y posiblemente tengas dificultades para conectarte al clúster por SSH. Puedes ver qué archivos usan almacenamiento en tu home con el comando
+El home de cada usuario tiene una cuota de 50GB. Si la sobrepasas no podrás escribir más datos a tu home y posiblemente tengas dificultades para conectarte al clúster por SSH. Puedes ver qué archivos usan almacenamiento en tu home con el comando
 
 `ncdu ~`
+
+Para salir de este modo puedes utilizar la letra Q
 
 ### Storage
 
@@ -84,7 +94,7 @@ Si quieres instalar una herramienta para almacenar entornos virtuales y sus libr
 
 Puedes ver el uso de almacenamiento de tu storage con
 
-`ncdu ~/storage`
+
 
 ### Workspaces
 
@@ -110,6 +120,8 @@ Su ruta local en el nodo ahsoka sería `/workspace1`
 - `scp`: permite realizar copias a traves de ssh a otra maquina.
 - `mv`: permite mover archivos dentro de los directorios deseados.
 - `cp`: permite copiar archivos dentro de los directorios deseados.
+- `rm`: permite eliminar algun archivo.
+- `rm -rf`: permite eliminar un directorio y su contenido.
 
 **SLURM**
 
@@ -125,16 +137,19 @@ Se usa para la gestion y planificación de trabajos. Cuenta con 3 funciones clav
 
  -3. Gestiona una cola de trabajos pendientes para determinar cuando se ejecutará un trabajo.
 
-Comandos útiles
 
-- `squeue`: Se utiliza para obtener información sobre trabajos que actualmente se encuentran en la cola de Slurm
-- `sinfo`: Informa sobre el estado de las particiones (colas) y los nodos del cluster (disponibles, ocupados, caidos, etc).
-- `sq`: Entrega información de la memoria asignada al trabajo, gpu o tipo de gpu, información detallada del uso de cpus - tareas, n tareas por cpu y cuantos cpu está utilizando.
-- `sfree`: Nos indica la disponibilidad de los nodos, ya sea CPUs RAM y las GPUS disponibles dentro de estos.
-- `stail`: se debe utilizar con ID del Job, muestra las ultimas lineas del archivo de salida .out o .err de un trabajo en ejecución o recien finalizado, sin tener que ingresar al nodo donde este se ejecuta o ejecutó.
-- `sshow + JOBID`: indica información para confirmar si los recursos se asignaron correctamente, si el job corre en el nodo correcto , tiempo restante antes que este finalize por el **TimeLimit**, muestra donde encontrar los registros de salida y error para monitorearlo.
-- `sshow + Nodo`: Muestra el estado actual y la capacidad de hardware de un nodo de cómputo específico, detallando los recursos totales (RAM, CPU, GPUs) y la cantidad que está asignada o libre.
-- `serror + JOBID`: es el atajo para ver el archivo de error de su trabajo muestra las ultimas 1000 lineas del job
+# Comandos Útiles del Cluster
+
+| Comando | Descripción | Uso |
+|---------|-------------|-----|
+| `squeue` | Obtiene información sobre trabajos en la cola de Slurm | `squeue -u $USER` |
+| `sinfo` | Estado de particiones y nodos del cluster | `sinfo` |
+| `sq` | Información detallada de memoria, GPU y CPUs asignados | `sq` |
+| `sfree` | Disponibilidad de nodos (CPUs, RAM, GPUs) | `sfree` |
+| `stail` | Muestra últimas líneas del archivo de salida de un job | `stail <JOBID>` |
+| `sshow + JOBID` | Información detallada de asignación de recursos y tiempo restante | `sshow <JOBID>` |
+| `sshow + Nodo` | Estado y capacidad de hardware de un nodo específico | `sshow <nodo>` |
+| `serror + JOBID` | Muestra últimas 1000 líneas del archivo de error de un job | `serror <JOBID>` |
 
 Modo de uso
 
