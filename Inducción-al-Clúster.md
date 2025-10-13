@@ -14,7 +14,56 @@ Para saber cómo utilizarlos puedes seguir las instrucciones presentes en la sec
 
 ## Almacenamiento
 
-Todos los usuarios cuentan con 3 formas de almacenar datos en el clúster:
+Todos los usuarios cuentan con 4 formas de almacenar datos en el clúster:
+
+## Resumen
+
+Este cluster proporciona múltiples opciones de almacenamiento con diferentes características de rendimiento y propósitos de uso.
+
+## Especificaciones de Almacenamiento
+
+| Ruta | Variable de Entorno | Rendimiento | Uso | Cuota | Cuota Suave |
+|------|---------------------|-------------|-----|-------|-------------|
+| `/home/<pi>/<username>/` | `$HOME` | Bajo | Código + Entornos | 50GB | 55GB |
+| `/scratch/<pi>/<username>/` | `$SCRATCH` | Bajo | Resultados temporales | 500GB | 510GB |
+| `/archive/<pi>/<username>/` | `$ARCHIVE` | Bajo | Almacenamiento a largo plazo | 200GB | 210GB |
+| `/workspace/<pi>/<username>/` | `$WORKSPACE` | Alto | Disco de alta velocidad para datos y resultados de jobs | - | - |
+
+## Referencia Rápida
+
+### Directorio Home
+- **Propósito**: Almacenar código, archivos de configuración y entornos de software
+- **Ideal para**: Código fuente, archivos de configuración, entornos conda, scripts pequeños
+- **Evitar**: Archivos de datos grandes, salidas de jobs, archivos temporales
+
+### Directorio Scratch
+- **Propósito**: Almacenamiento temporal para resultados intermedios
+- **Ideal para**: Salidas de jobs que necesitan almacenamiento a corto plazo
+- **Nota**: Limpiar regularmente
+
+### Directorio Archive
+- **Propósito**: Almacenamiento a largo plazo para resultados importantes
+- **Ideal para**: Resultados finales, datos de publicaciones, backups importantes
+
+### Directorio Workspace
+- **Propósito**: Almacenamiento de alto rendimiento para jobs activos
+- **Ideal para**: Datos de entrada/salida de jobs que requieren I/O rápido
+- **Nota**: Sin límites de cuota
+
+## Consejos de Uso
+
+1. **Durante jobs**: Usar `$WORKSPACE` para mejor rendimiento
+2. **Desarrollo**: Usar `$HOME` para scripts y entornos
+3. **Temporal**: Usar `$SCRATCH` para resultados intermedios
+4. **Largo plazo**: Usar `$ARCHIVE` para resultados finales
+
+## Verificar Uso
+
+```bash
+# Verificar uso actual
+quota-check
+# o
+df -h $HOME
 
 ### **Home** 
 
