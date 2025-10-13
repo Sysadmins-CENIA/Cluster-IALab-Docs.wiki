@@ -60,17 +60,26 @@ Este cluster proporciona múltiples opciones de almacenamiento con diferentes ca
 ## Verificar Uso Total de los directorios
 
 du -hsH $HOME //SOLO PARA HOME AÑADIR -H
+
 du -hs $WORKSPACE
+
 du -hs $SCRATCH
+
 du -hs $ARCHIVE
+
 du -hs /workspaces/<NODO-workspaces1>/<PI>/<USERNAME> **(SOLO EN KRAKEN)**
+
 du -hs /workspaces/*/ **(SOLO EN KRAKEN)**
 
 ## Verificar el Uso por Archivo.
 `ncdu ~`
+
 `ncdu ~/archive`
+
 `ncdu ~/scratch`
+
 `ncdu /workspaces/<NODO-workspaces1>/<PI>/<USERNAME>` **(SOLO EN KRAKEN)**
+
 `ncdu $WORKSPACE` Dentro de otro nodo 
 
 ### **Home** 
