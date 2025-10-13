@@ -7,6 +7,21 @@ e.g.: `scontrol show ahsoka`
 - `serror <jobid>`: Muestra output de errores del job.
 - `stail <jobid>`: Muestra Std Output de job.
 
+### Comandos esenciales de SLURM
+
+| Acción | Comando | Notas |
+|--------|---------|-------|
+| Ver estado general del cluster | `sinfo` | Usar `sinfo -s` para vista resumida |
+| Ver trabajos en la cola | `squeue` | `squeue -u $USER` para trabajos propios |
+| Versión mejorada de squeue | `sq` | Comando personalizado del cluster |
+| Ver detalles de un trabajo | `scontrol show job <jobid>` | Alternativa personalizada: `sshow <jobid>` |
+| Enviar un script batch | `sbatch script.sh` | |
+| Enviar trabajo interactivo | `srun --pty bash` | Ejemplo: `srun -n 2 python main.py` |
+| Cancelar un trabajo | `scancel <jobid>` | |
+| Ver recursos disponibles | `sfree` | Comando personalizado del cluster |
+| Ver errores de un job | `serror <jobid>` | Comando personalizado del cluster |
+| Ver salida estándar de un job | `stail <jobid>` | Comando personalizado del cluster |
+| Ver historial de trabajos | `sacct -u $USER` | |
 
 ## Introducción a Slurm
 
