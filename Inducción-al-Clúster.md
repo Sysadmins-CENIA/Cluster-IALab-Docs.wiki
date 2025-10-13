@@ -72,7 +72,7 @@ du -hs $SCRATCH
 du -hs $ARCHIVE
 du -hs /workspaces/*/  # SOLO EN KRAKEN
 
-text
+``text
 
 ## Verificar el Uso por Archivo.
 `ncdu ~`
