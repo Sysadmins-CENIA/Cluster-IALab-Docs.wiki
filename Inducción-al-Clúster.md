@@ -64,15 +64,7 @@ du -hs $WORKSPACE
 du -hs $SCRATCH
 du -hs $ARCHIVE
 du -hs /workspaces/<NODO-workspaces1>/<PI>/<USERNAME> **(SOLO EN KRAKEN)**
-
-```bash
-du -hsH $HOME
-du -hs $WORKSPACE
-du -hs $SCRATCH
-du -hs $ARCHIVE
-du -hs /workspaces/*/  # SOLO EN KRAKEN
-
-``text
+du -hs /workspaces/*/ **(SOLO EN KRAKEN)**
 
 ## Verificar el Uso por Archivo.
 `ncdu ~`
