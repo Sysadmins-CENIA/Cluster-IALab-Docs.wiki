@@ -59,7 +59,6 @@ Este cluster proporciona múltiples opciones de almacenamiento con diferentes ca
 
 ## Verificar Uso
 
-```bash
 # Verificar uso actual
 quota-check
 # o
