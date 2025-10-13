@@ -67,7 +67,7 @@ du -hs $SCRATCH
 
 du -hs $ARCHIVE
 
-du -hs /workspaces/<NODO-workspaces1>/<PI>/<USERNAME> **(SOLO EN KRAKEN)**
+du -hs /workspaces/$NODO-workspaces1/$PI/$USER **(SOLO EN KRAKEN)**
 
 du -hs /workspaces/*/ **(SOLO EN KRAKEN)**
 
@@ -78,7 +78,7 @@ du -hs /workspaces/*/ **(SOLO EN KRAKEN)**
 
 `ncdu ~/scratch`
 
-`ncdu /workspaces/<NODO-workspaces1>/<PI>/<USERNAME>` **(SOLO EN KRAKEN)**
+`ncdu "/workspaces/<NODO-workspaces1>/<PI>/<USERNAME>"` **(SOLO EN KRAKEN)**
 
 `ncdu $WORKSPACE` Dentro de otro nodo 
 
