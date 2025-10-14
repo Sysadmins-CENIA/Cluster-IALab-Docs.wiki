@@ -96,15 +96,12 @@ El home de cada usuario tiene una cuota de 50GB. Si la sobrepasas no podrás esc
 
 Para salir de este modo puedes utilizar la letra Q
 
-### Storage
+### Scratch y Archive
 
-En tu home podrás encontrar un directorio llamado `storage` sujeto a una cuota más grande de 200GB. Aquí puedes almacenar entornos virtuales, datasets, modelos entrenados, etc.
+Dentro de tu home podrás encontrar dos directorios llamados `scratch y archive` el primero está sujeto a una cuota más grande de 500GB y el segundo a una cuota de 200GB. 
 
-Si quieres instalar una herramienta para almacenar entornos virtuales y sus librerías (pyenv, anaconda, miniconda) fíjate en ingresar `~/storage` como directorio de instalación al correr el script pertinente. De lo contrario, es posible que alcances la cuota de tu home con entornos virtuales y librerías instaladas por `pip`.
-
-Puedes ver el uso de almacenamiento de tu storage con
-
-
+`Scratch` está destinado para resultados intermedios u temporales
+`Archive` está destinado para resultados finales y backups de datos importantes
 
 ### Workspaces
 
