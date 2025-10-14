@@ -254,6 +254,11 @@ Slurm establecera o preestablecerá las variables de entorno que puedan ser usad
 |Submit Host      |$SLURM_SUBMIT_HOST           |
 |Node List        |$SLURM_JOB_NODELIST          |
 |Job Array Index  |$SLURM_ARRAY_TASK_ID         |
+|User Home        |$HOME                        |
+|User Workspace   |$WORKSPACE                   |
+|Archive Directory|$ARCHIVE                     |
+|Scratch Directory|$SCRATCH                     |
+
 
 
 ## Flags comunes
