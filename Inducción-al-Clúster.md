@@ -59,7 +59,7 @@ Este cluster proporciona múltiples opciones de almacenamiento con diferentes ca
 
 ## Verificar Uso Total de los directorios
 
-`du -hsH $HOME` //SOLO PARA HOME AÑADIR -H
+`du -hsH $HOME` **(SOLO PARA HOME AÑADIR -H)**
 
 `du -hs $WORKSPACE`
 
