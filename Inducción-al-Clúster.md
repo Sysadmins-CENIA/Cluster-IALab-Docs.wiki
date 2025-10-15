@@ -14,10 +14,6 @@ Para saber cómo utilizarlos puedes seguir las instrucciones presentes en la sec
 
 ## Almacenamiento
 
-Todos los usuarios cuentan con 4 formas de almacenar datos en el clúster:
-
-## Resumen
-
 Este cluster proporciona múltiples opciones de almacenamiento con diferentes características de rendimiento y propósitos de uso.
 
 ## Especificaciones de Almacenamiento
@@ -96,13 +92,6 @@ El home de cada usuario tiene una cuota de 50GB. Si la sobrepasas no podrás esc
 
 Para salir de este modo puedes utilizar la letra Q
 
-### Scratch y Archive
-
-Dentro de tu home podrás encontrar dos directorios llamados `scratch y archive` el primero está sujeto a una cuota más grande de 500GB y el segundo a una cuota de 200GB. 
-
-`Scratch` está destinado para resultados intermedios u temporales
-`Archive` está destinado para resultados finales y backups de datos importantes
-
 ### Workspaces
 
 Los workspaces son discos de almacenamiento locales a los nodos de cómputo y son el único almacenamiento que se tiene permitido usar para la carga de datos (datasets, pesos) en tareas de entrenamiento.
@@ -116,6 +105,30 @@ Por ejemplo, si la ruta de un workspace en kraken es `/workspaces/ahsoka-workspa
 Su ruta local en el nodo ahsoka sería `/workspace1`
 
 **Importante:** Una vez que termines de usar un workspace, ya sea porque terminaste de entrenar un modelo, un experimento, magíster o doctorado es TU responsabilidad eliminar los datos y liberar el espacio utilizado.
+
+### Scratch y Archive
+
+Dentro de tu directorio home encontrarás dos carpetas especiales llamadas scratch y archive. Cada una tiene un propósito distinto y cuotas de almacenamiento diferentes:
+
+`scratch` → Espacio de trabajo temporal, con una cuota ampliada de `500 GB`.
+Úsalo para almacenar resultados intermedios, archivos generados durante ejecuciones de pruebas o simulaciones.
+
+`archive` → Espacio para almacenamiento permanente, con una cuota de `200 GB`.
+Está pensado para resultados finales, respaldos y datos importantes que necesites conservar a largo plazo.
+
+Buenas prácticas de uso
+
+No almacenes datos críticos en scratch.
+
+Organiza tu información en subcarpetas claramente nombradas (por ejemplo, por proyecto o fecha).
+
+Evita saturar archive con resultados repetidos o archivos fácilmente regenerables; úsalo sólo para lo esencial.
+
+Libera espacio cuando termines una simulación o análisis moviendo únicamente lo necesario a archive o descargándolo a tu propio equipo.
+
+Mantener un uso ordenado de estos directorios es clave para la convivencia y el rendimiento general del clúster. Recuerda que el almacenamiento compartido es un recurso común: ¡tu organización beneficia a todo el equipo!
+
+
 
 ## **Comandos útiles**
 
