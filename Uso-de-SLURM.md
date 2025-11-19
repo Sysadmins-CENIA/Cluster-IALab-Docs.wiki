@@ -48,14 +48,15 @@ Imprime información sobre las particiones del cluster y sus estados.
 **Ejemplo:**
 ```
 user@kraken:~$ sinfo
-PARTITION  AVAIL  TIMELIMIT  NODES  STATE NODELIST
-ialab-low*    up 3-00:00:00      1  down* icarus
-ialab-low*    up 3-00:00:00      1    mix ahsoka
-ialab-high    up 8-00:00:00      3    mix grievous,hydra,scylla
-ialab-high    up 8-00:00:00      1   idle kraken
-all           up 3-00:00:00      1  down* icarus
-all           up 3-00:00:00      4    mix ahsoka,grievous,hydra,scylla
-all           up 3-00:00:00      1   idle kraken
+PARTITION    AVAIL  TIMELIMIT  NODES  STATE NODELIST
+ialab           up 8-00:00:00      3    mix hydra,llaima,ventress
+ialab           up 8-00:00:00      3   idle ahsoka,antuco,scylla
+llaima-pixiu    up 8-00:00:00      1    mix llaima
+hpc-iic3533     up      15:00      1    mix ventress
+hpc-iic3533     up      15:00      1   idle ahsoka
+all             up 1-00:00:00      3    mix hydra,llaima,ventress
+all             up 1-00:00:00      3   idle ahsoka,antuco,scylla
+
 ```
 
 ### [squeue](https://slurm.schedmd.com/squeue.html)
@@ -67,15 +68,23 @@ Además es posile filtrar la información del trabajo por usuario usando el para
 ```
 user@kraken:~$ squeue
              JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
-               586 ialab-low train_mo fcorenco  R 1-16:55:44      1 ahsoka
-               587 ialab-low train_mo fcorenco  R 1-16:53:43      1 ahsoka
-               652 ialab-hig  jupyter rmantero  R   17:47:04      1 grievous
-               691 ialab-hig  jupyter fcorenco  R   16:38:51      1 grievous
-               697 ialab-hig train_sl fariquel  R   16:06:14      1 hydra
-               724 ialab-hig train_sl fariquel  R    9:32:31      1 hydra
-               727 ialab-hig train_sl fariquel  R    9:19:54      1 hydra
-               732 ialab-hig netx-dig   mgreco  R    8:30:29      1 scylla
-               742 ialab-hig     bash ceyzagui  R       0:06      1 scylla
+              2608 hpc-iic35 kmeans_1  lpulido PD       0:00      1 (MaxMemPerLimit)
+              2607 hpc-iic35 kmeans_1  lpulido PD       0:00      1 (MaxMemPerLimit)
+              2542 hpc-iic35 kmeans_m  cortega PD       0:00      2 (MaxMemPerLimit)
+              2280 hpc-iic35 kmeans_m csaravia PD       0:00      1 (MaxMemPerLimit)
+              2571     ialab AffordNa jdiazram PD       0:00      1 (Resources)
+              2611     ialab notagen_  amahns1  R    2:38:51      1 llaima
+              2570     ialab AffordNa jdiazram  R   10:01:24      1 hydra
+              2510     ialab spoc_rea   yhelem  R 1-05:01:34      1 hydra
+              2494     ialab    train fuentes1  R 1-10:00:02      1 ventress
+              2446     ialab tess_pro   yhelem  R 1-23:39:24      1 hydra
+              2439     ialab ViT_Soko pedropal  R 2-03:02:31      1 llaima
+              2438     ialab ViT_Soko pedropal  R 2-03:02:35      1 llaima
+              2397     ialab    train fuentes1  R 3-08:02:26      1 ventress
+              2382     ialab spoc_rea   yhelem  R 4-01:47:59      1 ventress
+              2381     ialab spoc_rea   yhelem  R 4-01:50:32      1 ventress
+              2380     ialab tess_pro   yhelem  R 4-01:57:54      1 ventress
+
 
 ```
 
@@ -86,19 +95,23 @@ Es una versión mejorada de squeue
 ```
 user@kraken:~$ sq
 
- JOBID NAME                        USER      TIME        TASKS CPU/TSK CPU   MEM  NODE          GPU  
- 2569  triceraptops_vetting_s01_10 user1     2-04:19:40  1     4       4     64G  hydra         -    
- 3009  SFull250                    user2     1-17:33:57  1     1       1     250G grievous      1080_ti:1
- 3312  sys-txt-repr                user3     19:02:19    2     6       6     257G scylla        2080_super:1|1080_ti:1
- 3335  sys-txt-repr                user3     19:04:44    2     6       6     257G scylla        2080_ti:1|titan_rtx:1
- 3495  new_gru_with_gpu            user4     05:43:33    1     4       4     8G   ahsoka        1080_ti:1
- 3502  py_bp2                      user5     05:16:17    2     2       2     64G  yodaxico      titan_rtx:2
- 3513  tess_process_astro          user1     04:27:24    1     1       4     80G  hydra         titan_rtx:1
- 3522  gym_randoms                 user6     03:42:03    1     4       4     64G  scylla        -    
- 3524  sys-txt-repr                user3     03:35:21    2     6       6     257G scylla        1080_ti:1|titan_rtx:1
- 3550  notebook                    user3     01:51:30    4     1       4     257G hydra         1080_ti:1
- 2728  clevr-gen                   user3     00:28:58    4     1       4     257G hydra         titan_rtx:1
- 2732  clevr-gen                   user3     00:28:58    4     1       4     257G hydra         titan_rtx:1
+ JOBID NAME                                        USER      TIME        TASKS CPU/TSK CPU   MEM  NODE          GPU  
+ 2380  tess_process_astro_v                        yhelem    4-01:58:37  1     1       2     32G  ventress      2080_super:1
+ 2381  spoc_read30                                 yhelem    4-01:51:15  1     4       4     32G  ventress      -    
+ 2382  spoc_read31                                 yhelem    4-01:48:42  1     4       4     32G  ventress      -    
+ 2397  train                                       fuentes1  3-08:03:09  1     8       8     32G  ventress      2080_super:1
+ 2438  ViT_Sokoban                                 pedropal  2-03:03:18  1     8       8     64G  llaima        a40:1
+ 2439  ViT_Sokoban                                 pedropal  2-03:03:14  1     8       8     64G  llaima        a40:1
+ 2446  tess_process_astro                          yhelem    1-23:40:07  1     1       2     16G  hydra         titan_rtx:1
+ 2494  train                                       fuentes1  1-10:00:45  1     8       8     32G  ventress      2080_super:1
+ 2510  spoc_read_39                                yhelem    1-05:02:17  1     4       4     24G  hydra         -    
+ 2570  AffordNav-task5(LM+R4R+R2R)(2.8-10-007-006) jdiazram  10:02:07    1     24      24    128G hydra         titan_rtx:4
+ 2611  notagen_run1_resume                         amahns1   02:39:34    1     8       8     32G  llaima        a40:2
+ 2280  kmeans_mpi                                  csaravia  -           1     8       -     233G                    
+ 2542  kmeans_mpi                                  cortega   -           8     2       -     466G                    
+ 2571  AffordNav-task1(LM+R4R+R2R)(2.8-10-007-006) jdiazram  -           1     24      -     128G                    
+ 2607  kmeans_1x2                                  lpulido   -           1     2       -     233G                    
+ 2608  kmeans_1x4                                  lpulido   -           1     4       -     233G
 ```
 
 ### [srun](https://slurm.schedmd.com/srun.html)
@@ -222,24 +235,24 @@ Es usado para saber qué recursos hay disponibles en el cluster
 ```
 $ sfree
 
-|   NODE   |    RAM    |  CPU  | GPU |         FREE GPU DETAIL         |
-|----------+-----------+-------+-----+---------------------------------|
-|  KRAKEN  | 126G/126G | 48/48 |  -  |                                 |
-|----------+-----------+-------+-----+---------------------------------|
-|  AHSOKA  |  56G/126G | 26/40 | 3/4 |   3 x TITAN X (Pascal) (12.8G)  |
-|----------+-----------+-------+-----+---------------------------------|
-|  HYDRA   | 222G/252G |  0/40 | 3/8 | 2 x GeForce-GTX 1080 Ti (11.7G) |
-|          |           |       |     |      1 x Titan-RTX (25.4G)      |
-|----------+-----------+-------+-----+---------------------------------|
-|  SCYLLA  |  72G/126G | 24/40 | 5/7 |      2 x GeForce-GT (11.7G)     |
-|          |           |       |     |      1 x GeForce-RT (11.6G)     |
-|          |           |       |     |      1 x GeForce-RT (8.4G)      |
-|          |           |       |     |      1 x Titan-RTX (25.4G)      |
-|----------+-----------+-------+-----+---------------------------------|
-| GRIEVOUS | 222G/252G |  4/40 | 4/8 | 4 x GeForce-GTX 1080 Ti (11.7G) |
-|----------+-----------+-------+-----+---------------------------------|
-|  ICARUS  | 126G/126G | 40/40 | 1/1 |      1 x Tesla K40m (12.0G)     |
-+----------+-----------+-------+-----+---------------------------------+
++-----------+-------------------+---------------------+------------------------------------+
+| NODE      | CPU (avail/total) | RAM (avail/total)   | Available GPUs                     |
++-----------+-------------------+---------------------+------------------------------------+
+| ahsoka    | 38/38             | 227.76/227.76[GiB]  |       TITAN X (Pascal) (12GB): 3/3 |
+|           |                   |                     |    GeForce GTX 1080 Ti (11GB): 1/1 |
++-----------+-------------------+---------------------+------------------------------------+
+| antuco    | 124/124           | 479.24/479.24[GiB]  |     AMD Instinct MI210 (64GB): 2/2 |
++-----------+-------------------+---------------------+------------------------------------+
+| hydra     | 6/36              | 59.75/227.75[GiB]   |              TITAN RTX (24GB): 3/8 |
++-----------+-------------------+---------------------+------------------------------------+
+| llaima    | 100/124           | 732.42/891.67[GiB]  |             Nvidia A40 (48GB): 4/8 |
++-----------+-------------------+---------------------+------------------------------------+
+| scylla    | 38/38             | 227.76/227.76[GiB]  |    GeForce RTX 2080 Ti (11GB): 3/3 |
+|           |                   |                     |    GeForce GTX 1080 Ti (11GB): 4/4 |
++-----------+-------------------+---------------------+------------------------------------+
+| ventress  | 10/36             | 67.74/227.74[GiB]   |  GeForce RTX 2080 SUPER (8GB): 5/8 |
++-----------+-------------------+---------------------+------------------------------------+
+
 ```
 
 
@@ -324,7 +337,7 @@ En este [documento](/doc/slurm_samples.md) podrás encontrar algunos scripts bá
 |||
 |--|--|
 |Node | available in the partition|
-|Partition| ialab-low|
+|Partition| ialab|
 |DefMemPerNode  | UNLIMITED|
 |MaxMemPerNode  | UNLIMITED|
 |MaxTasksPerNode| 512      |
