@@ -41,18 +41,3 @@ Se usa para la gestion y planificación de trabajos. Cuenta con 3 funciones clav
 | `sshow + JOBID` | Información detallada de asignación de recursos y tiempo restante | `sshow <JOBID>` |
 | `sshow + Nodo` | Estado y capacidad de hardware de un nodo específico | `sshow <nodo>` |
 | `serror + JOBID` | Muestra últimas 1000 líneas del archivo de error de un job | `serror <JOBID>` |
-
-Modo de uso
-
-- Cómo armar el script de slurm
-- Cómo crear un virtualenv y usarlo para mi job
-- Buenas y malas prácticas
-- Cómo enviar la tarea
-
-**Bonus: Algunos tips de cómo yo trabajo**
-
-- La utilidad de usar un archivo `sync.sh`
-- Comportamiento diferenciado segun nodo, dentro de SLURM
-- Cómo correr varios scripts en una misma GPU
-- Configurar alias para simplificar comandos típicos
-- Vaciar caché en el home del cluster
