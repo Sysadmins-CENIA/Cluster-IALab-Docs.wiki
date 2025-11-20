@@ -4,12 +4,12 @@ Este cluster proporciona múltiples opciones de almacenamiento con diferentes ca
 
 ## Especificaciones de Almacenamiento
 
-| Ruta | Variable de Entorno | Rendimiento | Uso | Cuota |
-|------|---------------------|-------------|-----|-------|
-| `/home/<pi>/<username>/` | `$HOME` | Bajo | Código + Entornos | 50GB | 
-| `/scratch/<pi>/<username>/` | `$SCRATCH` | Bajo | Resultados temporales | 500GB | 
-| `/archive/<pi>/<username>/` | `$ARCHIVE` | Bajo | Almacenamiento a largo plazo | 200GB |
-| `/workspace/<pi>/<username>/` | `$WORKSPACE` | Alto | Disco de alta velocidad para datos y resultados de jobs | 200GB |
+| Ruta | Variable de Entorno | Rendimiento | Uso | Cuota | ¿Respaldado? |
+|------|---------------------|-------------|-----|-------| ------------ |
+| `/home/<pi>/<username>/` | `$HOME` | Bajo | Código + Entornos | 50GB | Si |
+| `/scratch/<pi>/<username>/` | `$SCRATCH` | Bajo | Resultados temporales | 500GB | Si|
+| `/archive/<pi>/<username>/` | `$ARCHIVE` | Bajo | Almacenamiento a largo plazo | 200GB | Si |
+| `/workspace/<pi>/<username>/` | `$WORKSPACE` | Alto | Disco de alta velocidad para datos y resultados de jobs | 200GB | No |
 
 ## Referencia Rápida
 
