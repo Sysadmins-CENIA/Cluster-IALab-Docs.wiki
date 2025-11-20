@@ -290,7 +290,9 @@ A continuación se muestra una lista de los flags más comunes que un usuario pu
 |Uso de un recurso específico |#SBATCH --constraint="XXX"|
 |Uso de memoria |#SBATCH --mem=[mem \|M\|G\|T] o --mem-per-cpu |
 |Email usuario |#SBATCH --mail-user=username@uc.cl |
-|Solicitud nodo específico |#SBATCH --nodelist=Caleuche |
+|Notifica al usuario por evento |#SBATCH --mail-type=ALL / BEGIN / END or FAIL |
+
+|Solicitud nodo específico |#SBATCH --nodelist=Antuco |
 
 
 ## Flags importantes en tu trabajo
