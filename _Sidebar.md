@@ -1,4 +1,5 @@
 * [Home](Home)
+* [Politicas de Solicitud y Asignación de recursos](https://github.com/Sysadmins-CENIA/Cluster-IALab-Docs/wiki/Politicas-de-Solicitud-y-Asignaci%C3%B3n-de-Recursos-del-Cluster-de-IA#pol%C3%ADticas-de-solicitud-y-asignaci%C3%B3n-de-recursos-del-cluster-de-inteligencia-artificial-p-sacia-01)
 * [Inducción al Clúster](https://github.com/Sysadmins-CENIA/Cluster-IALab-Docs/wiki/Inducci%C3%B3n-al-Cl%C3%BAster)
 * [Almacenamiento](https://github.com/Sysadmins-CENIA/Cluster-IALab-Docs/wiki/Almacenamiento)
 * [Uso de SLURM](https://github.com/Sysadmins-CENIA/Cluster-IALab-Docs/wiki/Uso-de-SLURM)
