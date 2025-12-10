@@ -29,7 +29,7 @@ Esta política es de **cumplimiento obligatorio** para todo el personal investig
 ### 3.1 Equipo Solicitante
 Es responsabilidad del **Investigador Principal**:
 
-* Completar el Formulario **F-SRCIA-001** de manera **veraz, precisa y completa**.
+* Completar el [Formulario **F-SRCIA-001**](https://forms.gle/cm7PKZGuexncfa857) de manera **veraz, precisa y completa**.
 * Asegurar que el código y el job estén **optimizados** antes de la solicitud (pruebas locales, Pruebas de Concepto (PoC)).
 * **Monitorear activamente** su job una vez asignado y asegurar su terminación o liberación una vez finalizado el proceso.
 * Solicitar Hardware ajustado a los requerimientos para **evitar la subutilización**.
