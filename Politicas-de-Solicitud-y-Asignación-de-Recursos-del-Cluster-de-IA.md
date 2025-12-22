@@ -32,7 +32,9 @@ Es responsabilidad del **Investigador Principal**:
 * Completar el [Formulario **F-SRCIA-001**](https://forms.gle/cm7PKZGuexncfa857) de manera **veraz, precisa y completa**.
 * Asegurar que el código y el job estén **optimizados** antes de la solicitud (pruebas locales, Pruebas de Concepto (PoC)).
 * **Monitorear activamente** su job una vez asignado y asegurar su terminación o liberación una vez finalizado el proceso.
+* Monitorear el uso de recursos.
 * Solicitar Hardware ajustado a los requerimientos para **evitar la subutilización**.
+* Notificar formalmente al equipo del Cluster inmediatamente después de finalizar mi uso de los recursos, con el fin de liberar el hardware para otros investigadores.
 
 ### 3.2 Equipo Sysadmin (Administración del Cluster)
 Es responsabilidad del **Equipo Sysadmin**:
