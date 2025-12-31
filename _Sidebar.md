@@ -3,7 +3,7 @@
 * [Inducción al Clúster](https://github.com/Sysadmins-CENIA/Cluster-IALab-Docs/wiki/Inducci%C3%B3n-al-Cl%C3%BAster)
 * [Almacenamiento](https://github.com/Sysadmins-CENIA/Cluster-IALab-Docs/wiki/Almacenamiento)
 * [Uso de SLURM](https://github.com/Sysadmins-CENIA/Cluster-IALab-Docs/wiki/Uso-de-SLURM)
-* [Chequear Eficiencia Slurm con "sact y "seff"](https://github.com/Sysadmins-CENIA/Cluster-IALab-Docs/wiki/Chequear-Eficiencia-Slurm-con-%22sact-y-%22seff%22)
+* [Chequeo de eficiencia slurm con "sact y "seff"](https://github.com/Sysadmins-CENIA/Cluster-IALab-Docs/wiki/Chequear-Eficiencia-Slurm-con-%22sact-y-%22seff%22)
 * [Ejemplos de SLURM Scripts](https://github.com/Sysadmins-CENIA/Cluster-IALab-Docs/wiki/Ejemplos-de-SLURM-Scripts)
 * [Uso de SSH](https://github.com/Sysadmins-CENIA/Cluster-IALab-Docs/wiki/Uso-de-SSH)
 * [FAQ ‐ Preguntas Frecuentes](https://github.com/Sysadmins-CENIA/Cluster-IALab-Docs/wiki/FAQ-%E2%80%90-Preguntas-Frecuentes)
