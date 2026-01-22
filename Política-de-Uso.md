@@ -23,9 +23,11 @@
 # Uso de Almacenamiento
 
 - Los usuarios del cluster IALAB tienen acceso a ciertos tipos de almacenamiento con cuotas máximas de uso:
-  - **Home**: almacenamiento pequeño y personal. Pensado para guardar código y ambientes virtuales. Cuota de 10 GB por usuario.
-  - **Workspaces**: almacenamiento de alta velocidad temporal y particular a cada nodo. Los datos de entrenamiento leídos por un experimento deben ser almacenados en este tipo de almacenamiento.
-  - **NAS**: almacenamiento de baja velocidad pero mayor capacidad. Accesible a través del directorio **storage** en el home. Cuota de 200 GB máximo por usuario.
+  - **Home**: almacenamiento pequeño y personal. Pensado para guardar código y ambientes virtuales. Cuota de 50 GB por usuario.
+  - **Workspaces**: almacenamiento de alta velocidad temporal y particular a cada nodo. Los datos de entrenamiento leídos por un experimento deben ser almacenados en este tipo de almacenamiento.Cuota de 200 GB máximo por usuario.
+  - **Archive**: Almacenamiento a largo plazo para resultados importantes como Resultados finales, datos de publicaciones, backups importantes
+                 Accesible a través del directorio **archive** en el home. Cuota de 200 GB máximo por usuario.
+  - **Scratch**:Almacenamiento temporal para resultados intermedios como Salidas de jobs que necesitan almacenamiento a corto plazo, se debe limpiar regularmente. Accesible a través del directorio **scratch** en el home. Cuota de 500 GB máximo por usuario.
   - Estas directrices de almacenamiento son claves para el buen funcionamiento del cluster, por lo que se harán cumplir estrictamente.
 - Se puede solicitar un aumento temporal en la cuota de almacenamiento. Éste durará por un semestre o a discreción del equipo de administración si es que existen requisitos de almacenamiento de otros usuarios. Al final del semestre se consultará con el usuario si sigue requiriendo el espacio. En caso de no responder en 14 días, se asumirá que la cuota no es necesaria y se revertirá a la cuota por defecto.
 - Sólo se deben almacenar datos relevantes para proyectos activos.
@@ -35,7 +37,7 @@
 # Borrado de información
 
 - La información contenida en los Workspaces se borrará cada semestre automáticamente.
-- La información contenida en los NAS no se borrará. Sin embargo, si por alguna razón un usuario está ocupando más espacio que el permitido por su cuota (por ejemplo, tras haber pedido una cuota mayor y luego ésta fue reducida), se le enviará un correo indicando que debe borrar información para estar bajo la cuota. Si tras 14 días la violación de cuota persiste, se dará aviso al usuario y a su Supervisor de que en 7 días se borrará toda la información del usuario del NAS.
+- La información contenida en los directorios home, scratch y archive no se borrará. Sin embargo, si por alguna razón un usuario está ocupando más espacio que el permitido por su cuota (por ejemplo, tras haber pedido una cuota mayor y luego ésta fue reducida), se le enviará un correo indicando que debe borrar información para estar bajo la cuota o debe volver a solicitar una renovación de cuota hasta una fecha especifica teniendo en cuenta que es la ultima vez que se realizará la renovación. Si tras 14 días la violación de cuota persiste, se dará aviso al usuario y a su Supervisor de que en 7 días se borrará toda la información del usuario del directorio especifico.
 - Será responsabilidad del usuario asegurarse de que sus datos no sean borrados, dadas estas políticas.
  
 # Penalizaciones por Incumplimiento
