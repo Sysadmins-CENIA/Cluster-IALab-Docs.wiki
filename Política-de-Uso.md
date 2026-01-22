@@ -3,7 +3,7 @@
 - El cluster está destinado exclusivamente a actividades de investigación y desarrollo en el marco del IALab. Está prohibido el uso del cluster para actividades de cursos y personales, de cualquier tipo, que no sean de investigación amparadas por algún supervisor.
 - El uso del cluster debe priorizar la eficiencia en el consumo de recursos y la equidad entre los usuarios.
 - No se deben ejecutar experimentos innecesarios que consuman recursos sin propósito justificado.
-- Cada usuario es responsable de sus datos y código. Se recomienda realizar copias de seguridad de la información crítica en el NAS o en un sistema externo.
+- Cada usuario es responsable de sus datos y código. Se recomienda realizar copias de seguridad de la información crítica en un sistema externo.
 
 # Vigencia de Cuentas
 
