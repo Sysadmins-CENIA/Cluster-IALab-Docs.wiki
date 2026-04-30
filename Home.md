@@ -8,7 +8,7 @@ _Si tienes preguntas o dudas no cubiertas en el material aquí presente puedes e
 
 _Si necesitas asistencia con una eventualidad puntual puedes crear un ticket de soporte enviando un correo a [soporte@cenia.cl](mailto:soporte@cenia.cl)_
 
-_Observa las métricas en tiempo real del clúster aquí: https://sysadminscenia.grafana.net/public-dashboards/8208a7202e7d4bd3ad6ed793a5286a7a
+_Observa las métricas en tiempo real del clúster aquí: https://sysadminscenia.grafana.net/public-dashboards/8208a7202e7d4bd3ad6ed793a5286a7a_
 
 
 ![image](https://github.com/user-attachments/assets/20d72306-96a5-459a-ac10-49c17d64bbf9)
