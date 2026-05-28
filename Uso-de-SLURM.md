@@ -340,6 +340,6 @@ En este [documento](/doc/slurm_samples.md) podrás encontrar algunos scripts bá
 |--|--|
 |Node | available in the partition|
 |Partition| ialab|
-|DefMemPerNode  | UNLIMITED|
-|MaxMemPerNode  | UNLIMITED|
-|MaxTasksPerNode| 512      |
+|DefMemPerNode  | 4GB|
+|MaxMemPerNode  | 132GB|
+|MaxTasksPerNode| UNLIMITED|
