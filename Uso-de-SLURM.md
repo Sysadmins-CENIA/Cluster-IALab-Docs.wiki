@@ -340,6 +340,8 @@ En este [documento](https://github.com/Sysadmins-CENIA/Cluster-IALab-Docs/wiki/E
 |--|--|
 |Node | available in the partition|
 |Partition| ialab|
-|DefMemPerNode Si no usas la FLAG # mem= o --mem-per-cpu=, se otorgará el minimo de:  | 4GB|
-|MaxMemPerNode  | 132GB|
+|DefMemPerNode 
+Si no usas la FLAG # mem= o --mem-per-cpu=, se otorgará el minimo de:  | 4GB|
+|MaxMemPerNode 
+Se puede pedir hasta un tope de 33 Cpus sin Flag de memoria o cualquier Job que solicite sobre esto no entrará en cola.  | 132GB|
 |MaxTasksPerNode| UNLIMITED|
