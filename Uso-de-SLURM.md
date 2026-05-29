@@ -1,3 +1,28 @@
+#### Valores por defecto en la configuración de SLURM
+|||
+|--|--|
+|Node | available in the partition|
+|Partition| ialab|
+|DefMemPerNode Si no usas la FLAG # mem= o --mem-per-cpu=, se otorgará el minimo de:  | 4GB|
+|MaxMemPerNode Se puede pedir hasta un tope de 33 Cpus sin Flag de memoria o cualquier Job que solicite sobre esto no entrará en cola.  | 132GB|
+|MaxTasksPerNode| UNLIMITED|
+
+### Resumen de la Partición ialab
+
+Esta partición regula el uso de memoria RAM por nodo de la siguiente manera:
+
+    - **Asignación por defecto (4 GB)**: Si no especificas la memoria en tu script (--mem o --mem-per-cpu), el sistema te asignará automáticamente un mínimo de 4 GB.
+
+    - **Límite máximo sin flag (132 GB / 33 CPUs)**: Puedes pedir hasta 33 CPUs sin necesidad de declarar la memoria. Esto equivale a un tope de 132 GB. Si te pasas de este límite y no usas los flags de memoria, tu trabajo no entrará en la cola (será rechazado).
+
+    - **Tareas por nodo**: No hay restricción; es ilimitado (UNLIMITED).
+
+### Tiempo Limite de la Partición ialab
+Esta partición reguta el uso del tiempo Maximo de los Jobs por nodo de la siguiente manera:
+
+    - **
+
+
 ### Comandos creados por el Team Cluster
 
 - `sq`: Versión mejorada de `squeue`.
@@ -49,14 +74,8 @@ Imprime información sobre las particiones del cluster y sus estados.
 ```
 user@kraken:~$ sinfo
 PARTITION    AVAIL  TIMELIMIT  NODES  STATE NODELIST
-ialab           up 8-00:00:00      3    mix hydra,llaima,ventress
-ialab           up 8-00:00:00      3   idle ahsoka,antuco,scylla
-llaima-pixiu    up 8-00:00:00      1    mix llaima
-hpc-iic3533     up      15:00      1    mix ventress
-hpc-iic3533     up      15:00      1   idle ahsoka
-all             up 1-00:00:00      3    mix hydra,llaima,ventress
-all             up 1-00:00:00      3   idle ahsoka,antuco,scylla
-
+ialab           up 1-00:00:00      3    mix hydra,llaima,ventress
+ialab           up 1-00:00:00      4   idle ahsoka,antuco,scylla yodaxico
 ```
 
 ### [squeue](https://slurm.schedmd.com/squeue.html)
@@ -335,13 +354,3 @@ cd /slurm/gpuExamples
 ### Scripts básicos
 En este [documento](https://github.com/Sysadmins-CENIA/Cluster-IALab-Docs/wiki/Ejemplos-de-SLURM-Scripts) podrás encontrar algunos scripts básicos para el uso de slurm en determinados casos.
 
-#### Valores por defecto en la configuración de SLURM
-|||
-|--|--|
-|Node | available in the partition|
-|Partition| ialab|
-|DefMemPerNode 
-Si no usas la FLAG # mem= o --mem-per-cpu=, se otorgará el minimo de:  | 4GB|
-|MaxMemPerNode 
-Se puede pedir hasta un tope de 33 Cpus sin Flag de memoria o cualquier Job que solicite sobre esto no entrará en cola.  | 132GB|
-|MaxTasksPerNode| UNLIMITED|
