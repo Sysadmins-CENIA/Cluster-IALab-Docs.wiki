@@ -333,7 +333,7 @@ cd /slurm/gpuExamples
 
 ```
 ### Scripts básicos
-En este [documento](/doc/slurm_samples.md) podrás encontrar algunos scripts básicos para el uso de slurm en determinados casos.
+En este [documento](https://github.com/Sysadmins-CENIA/Cluster-IALab-Docs/wiki/Ejemplos-de-SLURM-Scripts) podrás encontrar algunos scripts básicos para el uso de slurm en determinados casos.
 
 #### Valores por defecto en la configuración de SLURM
 |||
