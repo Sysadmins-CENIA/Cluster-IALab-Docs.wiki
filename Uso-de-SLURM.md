@@ -11,9 +11,9 @@
 
 Esta partición regula el uso de memoria RAM por nodo de la siguiente manera:
 
-    - **Asignación por defecto (4 GB)**: Si no especificas la memoria en tu script (--mem o --mem-per-cpu), el sistema te asignará automáticamente un mínimo de 4 GB.
+- **Asignación por defecto (4 GB)**: Si no especificas la memoria en tu script (--mem o --mem-per-cpu), el sistema te asignará automáticamente un mínimo de 4 GB.
 
-    - **Límite máximo sin flag (132 GB / 33 CPUs)**: Puedes pedir hasta 33 CPUs sin necesidad de declarar la memoria. Esto equivale a un tope de 132 GB. Si te pasas de este límite y no usas los flags de memoria, tu trabajo no entrará en la cola (será rechazado).
+- **Límite máximo sin flag (132 GB / 33 CPUs)**: Puedes pedir hasta 33 CPUs sin necesidad de declarar la memoria. Esto equivale a un tope de 132 GB. Si te pasas de este límite y no usas los flags de memoria, tu trabajo no entrará en la cola (será rechazado).
 
     - **Tareas por nodo**: No hay restricción; es ilimitado (UNLIMITED).
 
