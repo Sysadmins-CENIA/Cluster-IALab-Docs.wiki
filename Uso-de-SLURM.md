@@ -20,7 +20,9 @@ Esta partición regula el uso de memoria RAM por nodo de la siguiente manera:
 ### Tiempo Limite de la Partición ialab
 Esta partición reguta el uso del tiempo Maximo de los Jobs por nodo de la siguiente manera:
 
-    - **
+    - **Tiempo Maximo de 1 Job**: Actualmente está definido que el trabajo puede ser configurado hasta un tope de 24 horas de la siguiente manera 
+      **#SBATCH --time=1-00:00:00            # Timpo limite d-hrs:min:sec**
+      **#SBATCH --time=0-24:00:00            # Timpo limite d-hrs:min:sec**
 
 
 ### Comandos creados por el Team Cluster
